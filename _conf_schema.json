@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "市场行情报告插件配置",
+  "description": "配置A股/美股指数、自选股票清单、定时推送时间与目标群组",
+  "properties": {
+    "push_enabled": {
+      "type": "boolean",
+      "title": "开启定时推送",
+      "description": "是否开启定时自动推送行情卡片",
+      "default": true
+    },
+    "push_times": {
+      "type": "string",
+      "title": "推送时间点列表",
+      "description": "以英文逗号分隔的时间点 (24小时制 HH:MM)，例如：09:30,15:00,22:00,05:00",
+      "default": "09:30,15:00,22:00,05:00"
+    },
+    "target_groups": {
+      "type": "array",
+      "title": "推送目标群号列表",
+      "description": "接收定时推送的群号 (纯数字字符串)",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "stock_list": {
+      "type": "string",
+      "title": "监控行情代码清单",
+      "description": "以逗号或空格分隔的代码列表。A股如 000001,sh600519；指数如 sh000001,sz399001；美股如 AAPL,NVDA,TSLA,.IXIC,.DJI,.INX",
+      "default": "sh000001,sz399001,sz399006,.IXIC,.INX,AAPL,NVDA,TSLA"
+    },
+    "card_theme": {
+      "type": "string",
+      "title": "卡片配色主题",
+      "description": "深色科技感或浅色典雅风",
+      "enum": ["dark", "light"],
+      "default": "dark"
+    }
+  }
+}

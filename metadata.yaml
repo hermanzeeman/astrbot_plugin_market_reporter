@@ -1,0 +1,4 @@
+name: astrbot_plugin_market_reporter
+version: 1.0.0
+author: Herman
+description: 跨市场多股票与大盘指数行情报告插件（支持A股/港股/美股，支持优雅卡片图片渲染与多群定时推送）
