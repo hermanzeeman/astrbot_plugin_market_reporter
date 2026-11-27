@@ -1,4 +1,3 @@
-import os
 import re
 import asyncio
 from datetime import datetime
@@ -11,12 +10,7 @@ from astrbot.core.message.message_event_result import MessageChain
 from .market_fetcher import fetch_tencent_quote
 from .image_renderer import render_stock_card
 
-@register(
-    "market_reporter",
-    "Herman Zeeman",
-    "跨市场多股票与大盘指数行情报告插件（支持A股/港股/美股，支持优雅卡片图片渲染与多群定时推送）",
-    "1.0.0"
-)
+@register("market_reporter", "Herman Zeeman", "跨市场多股票与大盘指数行情报告插件", "1.0.0")
 class MarketReporterPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig | None = None):
         super().__init__(context)
@@ -34,8 +28,11 @@ class MarketReporterPlugin(Star):
 
     def _get_stock_symbols(self) -> list:
         raw = self.config.get("stock_list", "sh000001,sz399001,.IXIC,.INX,AAPL,NVDA,TSLA")
-        items = [s.strip() for s in str(raw).replace(" ", ",").replace("
-", ",").split(",") if s.strip()]
+        items = []
+        for part in str(raw).split(","):
+            for s in part.split():
+                if s.strip():
+                    items.append(s.strip())
         return items
 
     async def _cron_loop(self):
@@ -97,7 +94,6 @@ class MarketReporterPlugin(Star):
 
     @filter.command("行情报告")
     async def cmd_market_report(self, event: AstrMessageEvent, *args):
-        """指令: /行情报告 [可选代码...]"""
         if args:
             symbols = list(args)
         else:
@@ -121,7 +117,6 @@ class MarketReporterPlugin(Star):
 
     @filter.command("添加自选")
     async def cmd_add_stock(self, event: AstrMessageEvent, symbol: str):
-        """指令: /添加自选 <代码>"""
         if not symbol:
             yield event.plain_result("请输入要添加的股票代码，如 TSLA 或 600519。")
             return
